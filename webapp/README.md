@@ -1,6 +1,6 @@
 # Trojan War Pottery Catalogue — demo app
 
-Group 4, CS3200. A read-only Flask app with one page per query, built on
+Group 25, CS3200. A read-only Flask app with one page per query, built on
 top of the `pottery` MySQL database.
 
 ## 1. Load the database
@@ -34,8 +34,8 @@ pip install -r requirements.txt
 flask run
 ```
 
-Open http://127.0.0.1:5000 — it opens on the Episodes page. A header links
-to all six pages.
+Open http://127.0.0.1:5000 — it opens on the Home page, which links to all
+six query pages. The header also links to each page.
 
 ## Regenerating the snapshot
 
@@ -47,17 +47,6 @@ python snapshot.py
 
 This runs all six queries once against live MySQL and writes
 `snapshot.json`.
-
-## Known issue: Q1 and Q2
-
-Two of the six queries — the character search (Q1) and the episode
-breakdown (Q2) — were written against an earlier version of the schema and
-reference columns that no longer exist (`characters.alt_spellings`,
-`stories.literary_source`) after the schema was normalized to 3NF. The app
-does not work around this: it runs the queries exactly as written, and the
-Search and Episodes pages show a "query needs updating for the 3NF schema"
-notice in place of results until they're rewritten against
-`character_aliases` and `story_sources` / `literary_sources`.
 
 ## Visualizations
 

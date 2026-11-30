@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Trojan War Pottery Catalogue: demonstration queries
--- MySQL 8.0. Run after create_pottery_schema.sql and pottery_inserts.sql.
+-- MySQL 8.0. Run after create_pottery_schema.sql and pottery_all_inserts.sql.
 -- =====================================================================
 
 USE pottery;
@@ -15,14 +15,15 @@ SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;  -- match the database collation
 -- were identified, the painter or potter, and where the vase is now."
 -- This is the search behind the catalogue's user interface; change
 -- @search to look up anyone else.
--- Concepts: 9-table join, subquery that matches alternate spellings,
--- GROUP_CONCAT to collapse several artists into one row.
+-- Concepts: 10-table join, subquery (UNION) that matches alternate
+-- spellings in character_aliases, GROUP_CONCAT to collapse several
+-- artists into one row.
 -- ---------------------------------------------------------------------
 SET @search := 'Hektor';
 
 SELECT v.vessel_name,
        st.name                                       AS iliad_scene,
-       st.literary_source,
+       ss.passage                                    AS iliad_book,
        dc.role,
        dc.identified_by,
        t.name                                        AS technique,
@@ -34,15 +35,16 @@ JOIN depiction_characters dc ON dc.character_id = c.character_id
 JOIN depictions d            ON d.depiction_id  = dc.depiction_id
 JOIN vessels v               ON v.vessel_id     = d.vessel_id
 JOIN stories st              ON st.story_id     = d.story_id
+LEFT JOIN story_sources ss   ON ss.story_id     = st.story_id
 JOIN techniques t            ON t.technique_id  = v.technique_id
 JOIN museums m               ON m.museum_id     = v.museum_id
 LEFT JOIN vessel_artists va  ON va.vessel_id    = v.vessel_id
 LEFT JOIN artists a          ON a.artist_id     = va.artist_id
 WHERE c.character_id IN (
-        SELECT character_id FROM characters
-        WHERE name = @search
-           OR CONCAT('; ', alt_spellings, '; ') LIKE CONCAT('%; ', @search, ';%'))
-GROUP BY d.depiction_id, v.vessel_name, st.name, st.literary_source,
+        SELECT character_id FROM characters WHERE name = @search
+        UNION
+        SELECT character_id FROM character_aliases WHERE alias = @search)
+GROUP BY d.depiction_id, v.vessel_name, st.name, ss.passage,
          dc.role, dc.identified_by, t.name, m.name, m.city, v.date_start
 ORDER BY v.date_start;
 
@@ -57,7 +59,7 @@ ORDER BY v.date_start;
 -- to sort by Iliad book number, aggregation with COUNT(DISTINCT), and
 -- a correlated subquery to count artists per episode.
 -- ---------------------------------------------------------------------
-SELECT st.literary_source                                  AS iliad_book,
+SELECT ss.passage                                          AS iliad_book,
        st.name                                             AS episode,
        COUNT(DISTINCT v.vessel_id)                         AS vases,
        CASE WHEN COUNT(v.vessel_id) = 0 THEN '-'
@@ -68,11 +70,12 @@ SELECT st.literary_source                                  AS iliad_book,
         JOIN vessel_artists va ON va.vessel_id = d2.vessel_id
         WHERE d2.story_id = st.story_id)                   AS artists
 FROM stories st
-LEFT JOIN depictions d ON d.story_id     = st.story_id
-LEFT JOIN vessels v    ON v.vessel_id    = d.vessel_id
-LEFT JOIN techniques t ON t.technique_id = v.technique_id
-GROUP BY st.story_id, st.literary_source, st.name
-ORDER BY CAST(REGEXP_SUBSTR(st.literary_source, '[0-9]+') AS UNSIGNED), st.story_id;
+LEFT JOIN story_sources ss ON ss.story_id    = st.story_id
+LEFT JOIN depictions d     ON d.story_id     = st.story_id
+LEFT JOIN vessels v        ON v.vessel_id    = d.vessel_id
+LEFT JOIN techniques t     ON t.technique_id = v.technique_id
+GROUP BY st.story_id, ss.passage, st.name
+ORDER BY CAST(REGEXP_SUBSTR(ss.passage, '[0-9]+') AS UNSIGNED), st.story_id;
 
 
 -- ---------------------------------------------------------------------

@@ -24,6 +24,10 @@ def get_connection():
         password=os.environ["DB_PASSWORD"],
         database=os.environ.get("DB_NAME", "pottery"),
         charset="utf8mb4",
+        # Match the schema's collation. Without this the connection uses
+        # utf8mb4_0900_ai_ci, and comparing a column to the @search session
+        # variable fails with "Illegal mix of collations".
+        collation="utf8mb4_unicode_ci",
     )
 
 
