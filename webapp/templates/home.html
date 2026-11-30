@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">CS3200 Group 25</p>
+    <h1 class="hero-title">Trojan War Pottery Catalogue</h1>
+    <p class="hero-lead">
+      Ancient Greek painters showed scenes from the Iliad on vases that were
+      traded across the Mediterranean and buried in Etruscan tombs. This
+      catalogue links each vase to the scene it shows, the characters in it,
+      who made it, where it was found and where it is now. Each page below
+      answers one question from that data.
+    </p>
+  </div>
+  <figure class="hero-figure">
+    <img src="{{ url_for('static', filename='img/paris-abducting-helen.webp') }}"
+         alt="Red-figure vase painted with Paris abducting Helen: a man leads a horse beside a robed woman, with a winged figure and a dog below."
+         width="895" height="1024">
+    <figcaption>Paris abducting Helen, Greek vase painting.</figcaption>
+  </figure>
+</section>
+
+<section class="cards" aria-label="Explore the catalogue">
+  {% for slug, label, q, blurb in cards %}
+  <a class="card" href="{{ url_for(slug) }}">
+    <span class="card-label">{{ label }}</span>
+    <span class="card-question">{{ q }}</span>
+    <span class="card-blurb">{{ blurb }}</span>
+  </a>
+  {% endfor %}
+</section>
+
+<p class="muted home-note">
+  Data comes from the Beazley Archive, Kerameikos.org, Wikipedia and museum
+  collection pages, entered with AI assistance. See the Confidence page for
+  how sure we are about each identification.
+</p>
+{% endblock %}

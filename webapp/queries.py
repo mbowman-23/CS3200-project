@@ -3,11 +3,10 @@
 # exact SQL that gets executed AND the exact SQL shown in the "Show the
 # SQL" panel on each page -- there is no separate copy in the templates.
 #
-# Q1 and Q2 are written against an older version of the schema and will
-# fail with "Unknown column" (alt_spellings, literary_source). That is a
-# known, deliberate issue -- see app.py, which catches the error and shows
-# a notice instead of silently working around it. Do not "fix" the SQL
-# below; it must stay exactly as the team wrote it.
+# Q1 and Q2 were updated for the normalized (3NF) schema: they now use
+# character_aliases and story_sources instead of the removed
+# characters.alt_spellings and stories.literary_source columns. Keep these
+# identical to final_project_queries.sql.
 
 # Query 1: Find every vase showing a hero, under any spelling.
 # @search is bound as a parameter by the /search route, never
@@ -17,7 +16,7 @@ Q1_SET_SEARCH = "SET @search := %s"
 
 Q1_SEARCH = """SELECT v.vessel_name,
        st.name                                       AS iliad_scene,
-       st.literary_source,
+       ss.passage                                    AS iliad_book,
        dc.role,
        dc.identified_by,
        t.name                                        AS technique,
@@ -29,20 +28,21 @@ JOIN depiction_characters dc ON dc.character_id = c.character_id
 JOIN depictions d            ON d.depiction_id  = dc.depiction_id
 JOIN vessels v               ON v.vessel_id     = d.vessel_id
 JOIN stories st              ON st.story_id     = d.story_id
+LEFT JOIN story_sources ss   ON ss.story_id     = st.story_id
 JOIN techniques t            ON t.technique_id  = v.technique_id
-JOIN museums m                ON m.museum_id     = v.museum_id
+JOIN museums m               ON m.museum_id     = v.museum_id
 LEFT JOIN vessel_artists va  ON va.vessel_id    = v.vessel_id
 LEFT JOIN artists a          ON a.artist_id     = va.artist_id
 WHERE c.character_id IN (
-        SELECT character_id FROM characters
-        WHERE name = @search
-           OR CONCAT('; ', alt_spellings, '; ') LIKE CONCAT('%; ', @search, ';%'))
-GROUP BY d.depiction_id, v.vessel_name, st.name, st.literary_source,
+        SELECT character_id FROM characters WHERE name = @search
+        UNION
+        SELECT character_id FROM character_aliases WHERE alias = @search)
+GROUP BY d.depiction_id, v.vessel_name, st.name, ss.passage,
          dc.role, dc.identified_by, t.name, m.name, m.city, v.date_start
 ORDER BY v.date_start;"""
 
 # Query 2: Which parts of the Iliad did painters choose to show?
-Q2_EPISODES = """SELECT st.literary_source                                  AS iliad_book,
+Q2_EPISODES = """SELECT ss.passage                                          AS iliad_book,
        st.name                                             AS episode,
        COUNT(DISTINCT v.vessel_id)                         AS vases,
        CASE WHEN COUNT(v.vessel_id) = 0 THEN '-'
@@ -53,11 +53,12 @@ Q2_EPISODES = """SELECT st.literary_source                                  AS i
         JOIN vessel_artists va ON va.vessel_id = d2.vessel_id
         WHERE d2.story_id = st.story_id)                   AS artists
 FROM stories st
-LEFT JOIN depictions d ON d.story_id     = st.story_id
-LEFT JOIN vessels v    ON v.vessel_id    = d.vessel_id
-LEFT JOIN techniques t ON t.technique_id = v.technique_id
-GROUP BY st.story_id, st.literary_source, st.name
-ORDER BY CAST(REGEXP_SUBSTR(st.literary_source, '[0-9]+') AS UNSIGNED), st.story_id;"""
+LEFT JOIN story_sources ss ON ss.story_id    = st.story_id
+LEFT JOIN depictions d     ON d.story_id     = st.story_id
+LEFT JOIN vessels v        ON v.vessel_id    = d.vessel_id
+LEFT JOIN techniques t     ON t.technique_id = v.technique_id
+GROUP BY st.story_id, ss.passage, st.name
+ORDER BY CAST(REGEXP_SUBSTR(ss.passage, '[0-9]+') AS UNSIGNED), st.story_id;"""
 
 # Query 3: Which pairs of characters appear in the same scene most often,
 # and in which episodes?

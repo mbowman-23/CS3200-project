@@ -11,6 +11,7 @@ load_dotenv()
 app = Flask(__name__)
 
 NAV = [
+    ("home", "Home"),
     ("episodes", "Episodes"),
     ("search", "Search"),
     ("pairs", "Pairs"),
@@ -43,7 +44,41 @@ def rows_to_dicts(columns, rows):
     return [dict(zip(columns, row)) for row in rows]
 
 
+HOME_CARDS = [
+    ("episodes", "Episodes",
+     "Which parts of the Iliad did painters choose to show?",
+     "Walk through the poem in book order and see which episodes appear on "
+     "many vases, and which on none."),
+    ("search", "Search",
+     "Find every vase showing a hero, under any spelling.",
+     "Ancient painters spelled names their own way. Look up Hektor or "
+     "Achilleus and get every vase that shows them."),
+    ("pairs", "Pairs",
+     "Who is shown together?",
+     "The pairs of characters that appear in the same scene most often."),
+    ("journeys", "Journeys",
+     "How far did these vases travel?",
+     "Made in Athens, found in Etruscan tombs: a map of where each vase "
+     "was made and where it turned up."),
+    ("iconography", "Iconography",
+     "The visual formula for each episode.",
+     "Which visual elements painters always include, and which appear on "
+     "only one vase."),
+    ("confidence", "Confidence",
+     "How sure are we about who is shown?",
+     "Depictions with a high confidence score but little inscription "
+     "evidence, flagged for review."),
+]
+
+
 @app.route("/")
+def home():
+    return render_template(
+        "home.html", nav=NAV, active="home",
+        question="Home", cards=HOME_CARDS,
+    )
+
+
 @app.route("/episodes")
 def episodes():
     question = "Which parts of the Iliad did painters choose to show?"

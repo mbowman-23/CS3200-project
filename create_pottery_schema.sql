@@ -34,8 +34,12 @@ CREATE TABLE shapes (
 CREATE TABLE techniques (
   technique_id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
   name           VARCHAR(80) NOT NULL,   -- black-figure, red-figure, white-ground, etc.
+  description    TEXT NULL,              -- short paraphrase, not copied source text
+  kerameikos_uri VARCHAR(255) NULL,      -- stable Kerameikos.org identifier, when one exists
+  source         VARCHAR(100) NULL,      -- 'Kerameikos.org' (ODbL) or 'Wikipedia' (CC BY-SA): attribution
   PRIMARY KEY (technique_id),
-  UNIQUE KEY uq_techniques_name (name)
+  UNIQUE KEY uq_techniques_name (name),
+  UNIQUE KEY uq_techniques_kerameikos (kerameikos_uri)
 ) ENGINE=InnoDB;
 
 CREATE TABLE regions (
