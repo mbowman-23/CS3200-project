@@ -146,3 +146,14 @@ JOURNEYS_MAP_COORDS = """SELECT v.vessel_name,
 FROM vessels v
 JOIN regions prod      ON prod.region_id = v.production_region_id
 LEFT JOIN regions find ON find.region_id = v.findspot_region_id;"""
+
+# Also not one of the six -- the ancient place names (Athens, Chiusi, ...)
+# to label on the Journeys map, limited to regions actually used as a
+# production or findspot site so the labels always match what's plotted.
+JOURNEYS_PLACE_LABELS = """SELECT DISTINCT name, latitude, longitude
+FROM regions
+WHERE region_id IN (
+        SELECT production_region_id FROM vessels WHERE production_region_id IS NOT NULL
+        UNION
+        SELECT findspot_region_id FROM vessels WHERE findspot_region_id IS NOT NULL
+      );"""

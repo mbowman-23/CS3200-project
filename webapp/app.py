@@ -130,9 +130,15 @@ def journeys():
             "country": info.get("museum_country_today"),
         })
 
+    label_columns, label_rows = db.fetch("journeys_place_labels", q.JOURNEYS_PLACE_LABELS)
+    place_labels = [
+        {"name": r["name"], "lat": jsonable(r["latitude"]), "lon": jsonable(r["longitude"])}
+        for r in rows_to_dicts(label_columns, label_rows)
+    ]
+
     return render_page(
         "journeys.html", "journeys", question, summary, q.Q4_JOURNEYS,
-        columns=columns, rows=rows, map_data=map_data,
+        columns=columns, rows=rows, map_data=map_data, place_labels=place_labels,
     )
 
 
