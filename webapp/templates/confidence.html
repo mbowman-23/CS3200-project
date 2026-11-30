@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import results_table, sql_toggle %}
+{% block content %}
+<h1>{{ question }}</h1>
+{{ results_table(columns, rows) }}
+
+<div class="chart-wrap">
+  <h2>Confidence score vs. inscription evidence</h2>
+  <div class="chart-canvas"><canvas id="confidence-chart"></canvas></div>
+</div>
+
+<p class="summary">{{ summary }}</p>
+{{ sql_toggle(sql) }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>
+  (function () {
+    var points = {{ chart_data|tojson }};
+    var flagged = points.filter(function (p) { return p.flagged; });
+    var ok = points.filter(function (p) { return !p.flagged; });
+
+    new Chart(document.getElementById('confidence-chart'), {
+      type: 'scatter',
+      data: {
+        datasets: [
+          { label: 'Needs review', data: flagged, backgroundColor: '#AF4522' },
+          { label: 'OK', data: ok, backgroundColor: '#3A6EA5' },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          x: { title: { display: true, text: '% identified by inscription' }, min: 0, max: 100 },
+          y: { title: { display: true, text: 'Confidence score' }, min: 0, max: 1 },
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return ctx.raw.label + ': ' + ctx.raw.x + '% inscribed, confidence ' + ctx.raw.y;
+              },
+            },
+          },
+        },
+      },
+    });
+  })();
+</script>
+{% endblock %}

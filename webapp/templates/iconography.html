@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import results_table, sql_toggle %}
+{% block content %}
+<h1>{{ question }}</h1>
+{{ results_table(columns, rows) }}
+
+<div class="chart-wrap">
+  <h2>Element frequency by episode</h2>
+  <div class="chart-controls">
+    <label for="episode-select">Episode</label>
+    <select id="episode-select"></select>
+  </div>
+  <div class="chart-canvas"><canvas id="iconography-chart"></canvas></div>
+</div>
+
+<p class="summary">{{ summary }}</p>
+{{ sql_toggle(sql) }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>
+  (function () {
+    var byEpisode = {{ chart_data|tojson }};
+    var episodes = Object.keys(byEpisode);
+    var select = document.getElementById('episode-select');
+    episodes.forEach(function (ep) {
+      var opt = document.createElement('option');
+      opt.value = ep;
+      opt.textContent = ep;
+      select.appendChild(opt);
+    });
+
+    var chart;
+    function render(ep) {
+      var d = byEpisode[ep];
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('iconography-chart'), {
+        type: 'bar',
+        data: {
+          labels: d.labels,
+          datasets: [{
+            label: '% of depictions',
+            data: d.values,
+            backgroundColor: '#3A6EA5',
+            borderRadius: 2,
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100 } },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    select.addEventListener('change', function () { render(select.value); });
+    if (episodes.length) {
+      select.value = episodes[0];
+      render(episodes[0]);
+    }
+  })();
+</script>
+{% endblock %}

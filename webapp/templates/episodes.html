@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import results_table, schema_notice, sql_toggle %}
+{% block content %}
+<h1>{{ question }}</h1>
+
+{% if error %}
+  {{ schema_notice(error) }}
+{% else %}
+  {{ results_table(columns, rows) }}
+  <p class="summary">{{ summary }}</p>
+{% endif %}
+
+{{ sql_toggle(sql) }}
+{% endblock %}

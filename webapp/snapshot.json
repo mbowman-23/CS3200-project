@@ -1,0 +1,648 @@
+{
+  "episodes": {
+    "error": "1054 (42S22): Unknown column 'st.literary_source' in 'field list'"
+  },
+  "search": {
+    "error": "1054 (42S22): Unknown column 'st.literary_source' in 'field list'"
+  },
+  "pairs": {
+    "columns": [
+      "character_1",
+      "character_2",
+      "scenes_together",
+      "vases",
+      "episodes"
+    ],
+    "rows": [
+      [
+        "Achilles",
+        "Odysseus",
+        5,
+        5,
+        "Embassy to Achilles; Funeral Games of Patroclus"
+      ],
+      [
+        "Achilles",
+        "Hector",
+        3,
+        3,
+        "Death of Hector; Dragging of Hector's Body; Ransom of Hector"
+      ],
+      [
+        "Achilles",
+        "Phoenix",
+        3,
+        3,
+        "Embassy to Achilles"
+      ],
+      [
+        "Odysseus",
+        "Diomedes",
+        3,
+        3,
+        "Capture of Dolon; Embassy to Achilles; Funeral Games of Patroclus"
+      ],
+      [
+        "Odysseus",
+        "Phoenix",
+        3,
+        3,
+        "Embassy to Achilles"
+      ],
+      [
+        "Achilles",
+        "Ajax",
+        2,
+        2,
+        "Embassy to Achilles"
+      ],
+      [
+        "Achilles",
+        "Diomedes",
+        2,
+        2,
+        "Embassy to Achilles; Funeral Games of Patroclus"
+      ],
+      [
+        "Achilles",
+        "Priam",
+        2,
+        2,
+        "Dragging of Hector's Body; Ransom of Hector"
+      ],
+      [
+        "Ajax",
+        "Phoenix",
+        2,
+        2,
+        "Embassy to Achilles"
+      ],
+      [
+        "Hector",
+        "Priam",
+        2,
+        2,
+        "Dragging of Hector's Body; Ransom of Hector"
+      ],
+      [
+        "Hypnos",
+        "Thanatos",
+        2,
+        2,
+        "Death of Sarpedon"
+      ],
+      [
+        "Odysseus",
+        "Ajax",
+        2,
+        2,
+        "Embassy to Achilles"
+      ],
+      [
+        "Sarpedon",
+        "Hypnos",
+        2,
+        2,
+        "Death of Sarpedon"
+      ],
+      [
+        "Sarpedon",
+        "Thanatos",
+        2,
+        2,
+        "Death of Sarpedon"
+      ]
+    ]
+  },
+  "journeys": {
+    "columns": [
+      "vessel_name",
+      "made_in",
+      "found_at",
+      "km_travelled",
+      "museum_country_today"
+    ],
+    "rows": [
+      [
+        "Fran\u00e7ois Vase",
+        "Athens",
+        "Chiusi (Etruria)",
+        1141.0,
+        "Italy"
+      ],
+      [
+        "Euphronios Krater (Sarpedon Krater)",
+        "Athens",
+        "Cerveteri (Etruria)",
+        1086.0,
+        "Italy"
+      ],
+      [
+        "Brygos Painter Skyphos (Ransom of Hektor)",
+        "Athens",
+        "Cerveteri (Etruria)",
+        1086.0,
+        "Austria"
+      ],
+      [
+        "Berlin Painter Volute-Krater (Achilles and Hektor)",
+        "Athens",
+        "Cerveteri (Etruria)",
+        1086.0,
+        "United Kingdom"
+      ],
+      [
+        "Eucharides Painter Calyx-Krater (Sarpedon and the Embassy)",
+        "Athens",
+        "Cerveteri (Etruria)",
+        1086.0,
+        "France"
+      ],
+      [
+        "Berlin Hydria F2176 (Embassy to Achilles)",
+        "Athens",
+        "Castelluccio (Lucania)",
+        706.0,
+        "Germany"
+      ],
+      [
+        "Sophilos Dinos Fragment (Games of Patroklos)",
+        "Athens",
+        "Pharsalos (Thessaly)",
+        188.0,
+        "Greece"
+      ],
+      [
+        "Euphorbos Plate",
+        "Rhodes",
+        "Kameiros (Rhodes)",
+        16.0,
+        "United Kingdom"
+      ],
+      [
+        "Clinic Painter Aryballos (Embassy to Achilles)",
+        "Athens",
+        "Athens (Attica)",
+        0.0,
+        "Germany"
+      ],
+      [
+        "Dolon Painter Calyx-Krater",
+        "Lucania",
+        "unknown",
+        null,
+        "United Kingdom"
+      ],
+      [
+        "Boston Hydria (Dragging of Hektor)",
+        "Athens",
+        "unknown",
+        null,
+        "United States"
+      ],
+      [
+        "Makron Skyphos (Briseis and the Embassy)",
+        "Athens",
+        "unknown",
+        null,
+        "France"
+      ]
+    ]
+  },
+  "iconography": {
+    "columns": [
+      "episode",
+      "element",
+      "category",
+      "depictions_with_it",
+      "depictions_of_episode",
+      "pct",
+      "pattern"
+    ],
+    "rows": [
+      [
+        "Death of Sarpedon",
+        "carrying the dead",
+        "action",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Death of Sarpedon",
+        "corpse",
+        "object",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Death of Sarpedon",
+        "name inscription",
+        "inscription",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Death of Sarpedon",
+        "artist signature",
+        "inscription",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Death of Sarpedon",
+        "helmet",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Death of Sarpedon",
+        "shield",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Death of Sarpedon",
+        "spear",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Embassy to Achilles",
+        "persuasion scene",
+        "action",
+        4,
+        4,
+        "100",
+        "always"
+      ],
+      [
+        "Embassy to Achilles",
+        "suspended armor",
+        "object",
+        3,
+        4,
+        "75",
+        "common"
+      ],
+      [
+        "Embassy to Achilles",
+        "name inscription",
+        "inscription",
+        2,
+        4,
+        "50",
+        "common"
+      ],
+      [
+        "Embassy to Achilles",
+        "stool",
+        "object",
+        2,
+        4,
+        "50",
+        "common"
+      ],
+      [
+        "Embassy to Achilles",
+        "spear",
+        "object",
+        1,
+        4,
+        "25",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "artist signature",
+        "inscription",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "chariot race",
+        "action",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "name inscription",
+        "inscription",
+        2,
+        2,
+        "100",
+        "always"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "chariot",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "grandstand",
+        "setting",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "prize cauldron",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "scene label",
+        "inscription",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "tripod",
+        "object",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ],
+      [
+        "Funeral Games of Patroclus",
+        "turning post",
+        "setting",
+        1,
+        2,
+        "50",
+        "on only one vase"
+      ]
+    ]
+  },
+  "confidence": {
+    "columns": [
+      "vessel_name",
+      "episode",
+      "confidence",
+      "by_inscription",
+      "by_other_means",
+      "pct_inscribed",
+      "flag"
+    ],
+    "rows": [
+      [
+        "Brygos Painter Skyphos (Ransom of Hektor)",
+        "Ransom of Hector",
+        "0.90",
+        "0",
+        "3",
+        "0",
+        "REVIEW: high score, little inscription evidence"
+      ],
+      [
+        "Dolon Painter Calyx-Krater",
+        "Capture of Dolon",
+        "0.90",
+        "0",
+        "3",
+        "0",
+        "REVIEW: high score, little inscription evidence"
+      ],
+      [
+        "Boston Hydria (Dragging of Hektor)",
+        "Dragging of Hector's Body",
+        "0.95",
+        "2",
+        "4",
+        "33",
+        "REVIEW: high score, little inscription evidence"
+      ],
+      [
+        "Berlin Hydria F2176 (Embassy to Achilles)",
+        "Embassy to Achilles",
+        "0.85",
+        "0",
+        "3",
+        "0",
+        "ok"
+      ],
+      [
+        "Eucharides Painter Calyx-Krater (Sarpedon and the Embassy)",
+        "Embassy to Achilles",
+        "0.80",
+        "0",
+        "4",
+        "0",
+        "ok"
+      ],
+      [
+        "Makron Skyphos (Briseis and the Embassy)",
+        "Briseis Taken from Achilles",
+        "0.95",
+        "3",
+        "1",
+        "75",
+        "ok"
+      ],
+      [
+        "Berlin Painter Volute-Krater (Achilles and Hektor)",
+        "Death of Hector",
+        "0.95",
+        "4",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Clinic Painter Aryballos (Embassy to Achilles)",
+        "Embassy to Achilles",
+        "0.95",
+        "5",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Eucharides Painter Calyx-Krater (Sarpedon and the Embassy)",
+        "Death of Sarpedon",
+        "0.90",
+        "3",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Euphorbos Plate",
+        "Fight over the Body of Patroclus",
+        "0.90",
+        "3",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Euphronios Krater (Sarpedon Krater)",
+        "Death of Sarpedon",
+        "0.95",
+        "4",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Fran\u00e7ois Vase",
+        "Funeral Games of Patroclus",
+        "0.95",
+        "4",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Makron Skyphos (Briseis and the Embassy)",
+        "Embassy to Achilles",
+        "0.95",
+        "4",
+        "0",
+        "100",
+        "ok"
+      ],
+      [
+        "Sophilos Dinos Fragment (Games of Patroklos)",
+        "Funeral Games of Patroclus",
+        "0.95",
+        "1",
+        "0",
+        "100",
+        "ok"
+      ]
+    ]
+  },
+  "journeys_map": {
+    "columns": [
+      "vessel_name",
+      "prod_lat",
+      "prod_lon",
+      "find_lat",
+      "find_lon"
+    ],
+    "rows": [
+      [
+        "Fran\u00e7ois Vase",
+        "37.971500",
+        "23.725700",
+        "43.016700",
+        "11.950000"
+      ],
+      [
+        "Sophilos Dinos Fragment (Games of Patroklos)",
+        "37.971500",
+        "23.725700",
+        "39.295800",
+        "22.384200"
+      ],
+      [
+        "Boston Hydria (Dragging of Hektor)",
+        "37.971500",
+        "23.725700",
+        null,
+        null
+      ],
+      [
+        "Euphronios Krater (Sarpedon Krater)",
+        "37.971500",
+        "23.725700",
+        "42.000000",
+        "12.100000"
+      ],
+      [
+        "Brygos Painter Skyphos (Ransom of Hektor)",
+        "37.971500",
+        "23.725700",
+        "42.000000",
+        "12.100000"
+      ],
+      [
+        "Berlin Painter Volute-Krater (Achilles and Hektor)",
+        "37.971500",
+        "23.725700",
+        "42.000000",
+        "12.100000"
+      ],
+      [
+        "Makron Skyphos (Briseis and the Embassy)",
+        "37.971500",
+        "23.725700",
+        null,
+        null
+      ],
+      [
+        "Eucharides Painter Calyx-Krater (Sarpedon and the Embassy)",
+        "37.971500",
+        "23.725700",
+        "42.000000",
+        "12.100000"
+      ],
+      [
+        "Berlin Hydria F2176 (Embassy to Achilles)",
+        "37.971500",
+        "23.725700",
+        "40.001100",
+        "15.980600"
+      ],
+      [
+        "Clinic Painter Aryballos (Embassy to Achilles)",
+        "37.971500",
+        "23.725700",
+        "37.971500",
+        "23.725700"
+      ],
+      [
+        "Euphorbos Plate",
+        "36.200000",
+        "28.000000",
+        "36.333900",
+        "27.921100"
+      ],
+      [
+        "Dolon Painter Calyx-Krater",
+        "40.400000",
+        "16.000000",
+        null,
+        null
+      ]
+    ]
+  }
+}

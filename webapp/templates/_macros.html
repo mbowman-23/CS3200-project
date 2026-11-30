@@ -1,0 +1,34 @@
+{% macro results_table(columns, rows) %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        {% for c in columns %}<th>{{ c }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        {% for cell in row %}<td>{{ cell if cell is not none else "—" }}</td>{% endfor %}
+      </tr>
+      {% else %}
+      <tr><td colspan="{{ columns|length }}" class="muted">No rows returned.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro schema_notice(error) %}
+<div class="notice">
+  <p><strong>Query needs updating for the 3NF schema.</strong></p>
+  <p class="notice-detail">{{ error }}</p>
+</div>
+{% endmacro %}
+
+{% macro sql_toggle(sql) %}
+<details class="sql-panel">
+  <summary>Show the SQL</summary>
+  <pre>{{ sql }}</pre>
+</details>
+{% endmacro %}

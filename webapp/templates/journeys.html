@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import results_table, sql_toggle %}
+{% block content %}
+<h1>{{ question }}</h1>
+{{ results_table(columns, rows) }}
+
+<div class="map-wrap">
+  <h2>Where each vase was made vs. where it was found</h2>
+  <p class="map-caption">World map, equirectangular projection. Scroll or use the buttons to zoom, drag to pan, click a marker or a row in the table above to see a vessel's journey.</p>
+  <div id="journey-map" data-world-url="{{ url_for('static', filename='vendor/world-110m.json') }}"></div>
+  <div class="map-legend">
+    <span><span class="dot prod"></span> Made here</span>
+    <span><span class="dot find"></span> Found here</span>
+  </div>
+</div>
+
+<p class="summary">{{ summary }}</p>
+{{ sql_toggle(sql) }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/topojson-client.min.js') }}"></script>
+<script src="{{ url_for('static', filename='map.js') }}"></script>
+<script>
+  (function () {
+    var mapData = {{ map_data|tojson }};
+    renderJourneyMap(document.getElementById('journey-map'), mapData).then(function (mapApi) {
+      var table = document.querySelector('.table-wrap table');
+      if (table) {
+        table.querySelectorAll('tbody tr').forEach(function (row) {
+          row.style.cursor = 'pointer';
+          row.addEventListener('click', function () {
+            var name = row.children[0] ? row.children[0].textContent.trim() : '';
+            var i = mapData.findIndex(function (v) { return v.name === name; });
+            if (i !== -1) mapApi.highlight(i);
+          });
+        });
+      }
+    });
+  })();
+</script>
+{% endblock %}
