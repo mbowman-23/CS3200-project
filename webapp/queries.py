@@ -158,3 +158,66 @@ WHERE region_id IN (
         UNION
         SELECT findspot_region_id FROM vessels WHERE findspot_region_id IS NOT NULL
       );"""
+
+# ---------------------------------------------------------------------
+# Compare page (not one of the six demo queries). Everything is looked up
+# for one vessel at a time by vessel_id (%s is bound as a parameter), and
+# the page runs this set once for each of the two vessels being compared.
+# ---------------------------------------------------------------------
+COMPARE_VESSEL_LIST = """SELECT vessel_id, vessel_name
+FROM vessels
+WHERE vessel_name IS NOT NULL
+ORDER BY vessel_name;"""
+
+COMPARE_VESSEL_DETAIL = """SELECT v.vessel_id, v.vessel_name,
+       sh.name  AS shape,
+       t.name   AS technique,
+       v.date_start, v.date_end,
+       prod.name AS made_in,
+       find.name AS found_at,
+       m.name AS museum, m.city AS museum_city, m.country AS museum_country,
+       v.accession_number, v.dating_basis, v.vessel_description
+FROM vessels v
+LEFT JOIN shapes     sh   ON sh.shape_id      = v.shape_id
+LEFT JOIN techniques t    ON t.technique_id   = v.technique_id
+LEFT JOIN regions    prod ON prod.region_id   = v.production_region_id
+LEFT JOIN regions    find ON find.region_id   = v.findspot_region_id
+LEFT JOIN museums    m    ON m.museum_id      = v.museum_id
+WHERE v.vessel_id = %s;"""
+
+COMPARE_ARTISTS = """SELECT a.name, va.attribution_type
+FROM vessel_artists va
+JOIN artists a ON a.artist_id = va.artist_id
+WHERE va.vessel_id = %s
+ORDER BY a.name;"""
+
+COMPARE_SCENES = """SELECT COALESCE(st.name, '(scene not identified)') AS episode,
+       d.location_on_vessel, d.moment_depicted
+FROM depictions d
+LEFT JOIN stories st ON st.story_id = d.story_id
+WHERE d.vessel_id = %s
+ORDER BY d.depiction_id;"""
+
+COMPARE_CHARACTERS = """SELECT DISTINCT c.name
+FROM depictions d
+JOIN depiction_characters dc ON dc.depiction_id = d.depiction_id
+JOIN characters c            ON c.character_id  = dc.character_id
+WHERE d.vessel_id = %s
+ORDER BY c.name;"""
+
+COMPARE_ELEMENTS = """SELECT DISTINCT e.name, e.category
+FROM depictions d
+JOIN depiction_elements de ON de.depiction_id = d.depiction_id
+JOIN elements e            ON e.element_id    = de.element_id
+WHERE d.vessel_id = %s
+ORDER BY e.category, e.name;"""
+
+# What the "Show the SQL" panel displays on the Compare page.
+COMPARE_SQL_DISPLAY = "\n\n".join([
+    "-- Vessel dropdown\n" + COMPARE_VESSEL_LIST,
+    "-- For each chosen vessel (%s = its vessel_id)\n" + COMPARE_VESSEL_DETAIL,
+    COMPARE_ARTISTS,
+    COMPARE_SCENES,
+    COMPARE_CHARACTERS,
+    COMPARE_ELEMENTS,
+])
