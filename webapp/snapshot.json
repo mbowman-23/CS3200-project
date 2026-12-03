@@ -1,9 +1,149 @@
 {
   "episodes": {
-    "error": "1054 (42S22): Unknown column 'st.literary_source' in 'field list'"
+    "columns": [
+      "iliad_book",
+      "episode",
+      "vases",
+      "date_span",
+      "techniques",
+      "artists"
+    ],
+    "rows": [
+      [
+        "1",
+        "Briseis Taken from Achilles",
+        1,
+        "490-480 BCE",
+        "Red-figure",
+        2
+      ],
+      [
+        "9",
+        "Embassy to Achilles",
+        4,
+        "500-465 BCE",
+        "Red-figure",
+        5
+      ],
+      [
+        "10",
+        "Capture of Dolon",
+        1,
+        "390-380 BCE",
+        "Red-figure",
+        1
+      ],
+      [
+        "16",
+        "Death of Sarpedon",
+        2,
+        "520-480 BCE",
+        "Red-figure",
+        3
+      ],
+      [
+        "16",
+        "Death of Patroclus",
+        0,
+        "-",
+        "-",
+        0
+      ],
+      [
+        "17",
+        "Fight over the Body of Patroclus",
+        1,
+        "610-590 BCE",
+        "Wild Goat style",
+        0
+      ],
+      [
+        "22",
+        "Death of Hector",
+        1,
+        "490-460 BCE",
+        "Red-figure",
+        1
+      ],
+      [
+        "22-24",
+        "Dragging of Hector's Body",
+        1,
+        "520-510 BCE",
+        "Black-figure",
+        1
+      ],
+      [
+        "23",
+        "Funeral Games of Patroclus",
+        2,
+        "580-560 BCE",
+        "Black-figure",
+        3
+      ],
+      [
+        "24",
+        "Ransom of Hector",
+        1,
+        "490-480 BCE",
+        "Red-figure",
+        1
+      ]
+    ]
   },
   "search": {
-    "error": "1054 (42S22): Unknown column 'st.literary_source' in 'field list'"
+    "columns": [
+      "vessel_name",
+      "iliad_scene",
+      "iliad_book",
+      "role",
+      "identified_by",
+      "technique",
+      "artists",
+      "museum"
+    ],
+    "rows": [
+      [
+        "Euphorbos Plate",
+        "Fight over the Body of Patroclus",
+        "17",
+        "central",
+        "inscription",
+        "Wild Goat style",
+        null,
+        "British Museum, London"
+      ],
+      [
+        "Boston Hydria (Dragging of Hektor)",
+        "Dragging of Hector's Body",
+        "22-24",
+        "central",
+        "inscription",
+        "Black-figure",
+        "Antiope Group (attributed)",
+        "Museum of Fine Arts, Boston, Boston"
+      ],
+      [
+        "Berlin Painter Volute-Krater (Achilles and Hektor)",
+        "Death of Hector",
+        "22",
+        "central",
+        "inscription",
+        "Red-figure",
+        "Berlin Painter (attributed)",
+        "British Museum, London"
+      ],
+      [
+        "Brygos Painter Skyphos (Ransom of Hektor)",
+        "Ransom of Hector",
+        "24",
+        "secondary",
+        "scholarly",
+        "Red-figure",
+        "Brygos Painter (attributed)",
+        "Kunsthistorisches Museum, Vienna"
+      ]
+    ]
   },
   "pairs": {
     "columns": [
@@ -642,6 +782,55 @@
         "16.000000",
         null,
         null
+      ]
+    ]
+  },
+  "journeys_place_labels": {
+    "columns": [
+      "name",
+      "latitude",
+      "longitude"
+    ],
+    "rows": [
+      [
+        "Rhodes",
+        "36.200000",
+        "28.000000"
+      ],
+      [
+        "Lucania",
+        "40.400000",
+        "16.000000"
+      ],
+      [
+        "Athens",
+        "37.971500",
+        "23.725700"
+      ],
+      [
+        "Pharsalos",
+        "39.295800",
+        "22.384200"
+      ],
+      [
+        "Kameiros",
+        "36.333900",
+        "27.921100"
+      ],
+      [
+        "Chiusi",
+        "43.016700",
+        "11.950000"
+      ],
+      [
+        "Cerveteri",
+        "42.000000",
+        "12.100000"
+      ],
+      [
+        "Castelluccio",
+        "40.001100",
+        "15.980600"
       ]
     ]
   }

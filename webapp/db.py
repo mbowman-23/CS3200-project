@@ -50,6 +50,27 @@ def run_live(sql, params=None, setup_sql=None, setup_params=None):
         conn.close()
 
 
+def run_live_many(statements):
+    """Run several (sql, params) statements over ONE connection and return
+    a list of (columns, rows), in order. Used by pages that need a handful
+    of small lookups (like Compare) without reconnecting for each one."""
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        try:
+            results = []
+            for sql, params in statements:
+                cursor.execute(sql, params or ())
+                results.append(([d[0] for d in cursor.description], cursor.fetchall()))
+            return results
+        except mysql.connector.Error as e:
+            raise QueryFailed(str(e)) from e
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
 def run_snapshot(key):
     with open(SNAPSHOT_PATH) as f:
         data = json.load(f)

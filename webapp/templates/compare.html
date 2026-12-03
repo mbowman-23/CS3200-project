@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "_macros.html" import schema_notice, sql_toggle %}
+{% block content %}
+<h1>{{ question }}</h1>
+
+{% if error %}
+  {{ schema_notice(error) }}
+{% else %}
+
+<form class="compare-form" method="get" action="{{ url_for('compare') }}">
+  {% for field, label, chosen in (('a', 'Vessel A', a_id), ('b', 'Vessel B', b_id)) %}
+  <label class="compare-pick">
+    <span class="compare-pick-label">{{ label }}</span>
+    <select name="{{ field }}" onchange="if (this.form.a.value && this.form.b.value) this.form.submit()">
+      <option value="">Choose a vessel…</option>
+      {% for v in vessels %}
+      <option value="{{ v.id }}" {{ 'selected' if v.id == chosen else '' }}>{{ v.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <button type="submit" class="compare-go">Compare</button>
+</form>
+
+{% if notice %}
+<p class="compare-notice">{{ notice }}</p>
+{% endif %}
+
+{% if a and b %}
+<div class="compare-wrap">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="col-a">{{ a.name }}</th>
+        <th class="col-b">{{ b.name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows_cmp %}
+      <tr class="{{ 'is-same' if r.same else '' }}">
+        <th scope="row">
+          {{ r.label }}
+          {% if r.same %}<span class="same-badge">same</span>{% endif %}
+        </th>
+        <td>{{ r.a if r.a else "—" }}</td>
+        <td>{{ r.b if r.b else "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="compare-lists">
+  {% for label, key, shared in (('Characters shown', 'characters', shared_chars), ('Elements shown', 'elements', shared_elems)) %}
+  <section class="compare-list">
+    <h2>{{ label }}</h2>
+    <p class="muted compare-list-note">
+      {% if shared %}{{ shared|length }} in common (highlighted).{% else %}None in common.{% endif %}
+    </p>
+    <div class="compare-cols">
+      {% for side, vessel in (('A', a), ('B', b)) %}
+      <div>
+        <h3>{{ vessel.name }}</h3>
+        {% if vessel[key] %}
+        <ul class="chips">
+          {% for item in vessel[key] %}
+          <li class="chip {{ 'shared' if item in shared else '' }}">{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">None recorded.</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+{% if a.description or b.description %}
+<section class="compare-list">
+  <h2>About each vessel</h2>
+  <div class="compare-cols">
+    {% for vessel in (a, b) %}
+    <div>
+      <h3>{{ vessel.name }}</h3>
+      <p class="summary">{{ vessel.description or "No description recorded." }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% elif not notice %}
+<p class="summary">{{ summary }}</p>
+{% endif %}
+
+{% endif %}
+
+{{ sql_toggle(sql) }}
+{% endblock %}

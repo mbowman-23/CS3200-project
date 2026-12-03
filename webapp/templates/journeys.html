@@ -8,10 +8,6 @@
   <h2>Where each vase was made vs. where it was found</h2>
   <p class="map-caption">World map, equirectangular projection. Scroll or use the buttons to zoom, drag to pan, click a marker or a row in the table above to see a vessel's journey.</p>
   <div id="journey-map" data-world-url="{{ url_for('static', filename='vendor/world-110m.json') }}"></div>
-  <div class="map-legend">
-    <span><span class="dot prod"></span> Made here</span>
-    <span><span class="dot find"></span> Found here</span>
-  </div>
 </div>
 
 <p class="summary">{{ summary }}</p>
@@ -24,7 +20,8 @@
 <script>
   (function () {
     var mapData = {{ map_data|tojson }};
-    renderJourneyMap(document.getElementById('journey-map'), mapData).then(function (mapApi) {
+    var placeLabels = {{ place_labels|tojson }};
+    renderJourneyMap(document.getElementById('journey-map'), mapData, placeLabels).then(function (mapApi) {
       var table = document.querySelector('.table-wrap table');
       if (table) {
         table.querySelectorAll('tbody tr').forEach(function (row) {

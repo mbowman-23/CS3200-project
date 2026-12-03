@@ -22,6 +22,7 @@ JOBS = [
     ("iconography", q.Q5_ICONOGRAPHY, None, None),
     ("confidence", q.Q6_CONFIDENCE, None, None),
     ("journeys_map", q.JOURNEYS_MAP_COORDS, None, None),
+    ("journeys_place_labels", q.JOURNEYS_PLACE_LABELS, None, None),
 ]
 
 
